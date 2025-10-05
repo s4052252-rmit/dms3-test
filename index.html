@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Presence Bubble Visualization</title>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- SheetJS for Excel parsing -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  </head>
+  <body>
+    <div class="input-section">
+      <h2>Data Input</h2>
+
+      <!-- Excel File Upload -->
+      <input type="file" id="excelFile" accept=".xlsx, .xls" />
+      <button onclick="loadExcelData()">Load Excel</button>
+
+      <!-- Manual Input Table -->
+      <table id="dataTable">
+        <tr>
+          <th>Scene (1-4)</th>
+          <th>Duration (s)</th>
+          <th>Action</th>
+          <th></th>
+        </tr>
+        <tr>
+          <td><input type="number" min="1" max="4" class="scene-input" /></td>
+          <td><input type="number" min="1" class="duration-input" /></td>
+          <td><input type="text" class="action-input" /></td>
+          <td><button onclick="addRow(this)">+</button></td>
+        </tr>
+      </table>
+
+      <!-- Visualization Button -->
+      <button onclick="visualizeData()">Visualize Data</button>
+    </div>
+
+    <!-- Visualization Canvas -->
+    <div class="visualization-section">
+      <canvas id="bubbleCanvas"></canvas>
+    </div>
+
+    <!-- Main JavaScript Logic -->
+    <script src="bubbles.js"></script>
+  </body>
+</html>
