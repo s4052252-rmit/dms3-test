@@ -3,48 +3,63 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Presence Bubble Visualization</title>
-
-    <!-- Styles -->
+    <title>Sensory Bubble Visualization</title>
     <link rel="stylesheet" href="style.css" />
-
-    <!-- SheetJS for Excel parsing -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
   </head>
   <body>
-    <div class="input-section">
-      <h2>Data Input</h2>
+    <div class="container">
+      <div class="input-section">
+        <h2>Data Input</h2>
 
-      <!-- Excel File Upload -->
-      <input type="file" id="excelFile" accept=".xlsx, .xls" />
-      <button onclick="loadExcelData()">Load Excel</button>
+        <!-- File Upload Section -->
+        <div class="input-group">
+          <h3>Upload Data</h3>
+          <div class="file-upload">
+            <input type="file" id="fileInput" accept=".xlsx, .xls, .csv" />
+            <label for="fileInput">Upload Excel/CSV File</label>
+          </div>
+        </div>
 
-      <!-- Manual Input Table -->
-      <table id="dataTable">
-        <tr>
-          <th>Scene (1-4)</th>
-          <th>Duration (s)</th>
-          <th>Action</th>
-          <th></th>
-        </tr>
-        <tr>
-          <td><input type="number" min="1" max="4" class="scene-input" /></td>
-          <td><input type="number" min="1" class="duration-input" /></td>
-          <td><input type="text" class="action-input" /></td>
-          <td><button onclick="addRow(this)">+</button></td>
-        </tr>
-      </table>
+        <!-- Manual Input Section -->
+        <div class="input-group">
+          <h3>Manual Input</h3>
+          <form id="manualInputForm">
+            <select id="senseType" required>
+              <option value="">Select Sense Type</option>
+              <option value="visual">Visual</option>
+              <option value="sound">Sound</option>
+              <option value="smell">Smell</option>
+              <option value="tactile">Tactile</option>
+            </select>
 
-      <!-- Visualization Button -->
-      <button onclick="visualizeData()">Visualize Data</button>
+            <input
+              type="number"
+              id="duration"
+              placeholder="Duration (seconds)"
+              min="1"
+              required />
+
+            <button type="submit" class="submit-btn">Add Bubble</button>
+          </form>
+        </div>
+
+        <!-- Input List Section -->
+        <div class="input-group">
+          <h3>Input List</h3>
+          <div class="input-list" id="inputList">
+            <!-- List items will be added here dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <div class="output-section">
+        <h2>Data Output</h2>
+        <canvas id="bubbleCanvas"></canvas>
+      </div>
     </div>
 
-    <!-- Visualization Canvas -->
-    <div class="visualization-section">
-      <canvas id="bubbleCanvas"></canvas>
-    </div>
-
-    <!-- Main JavaScript Logic -->
+    <!-- Include xlsx library for Excel file handling -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
     <script src="bubbles.js"></script>
   </body>
 </html>
